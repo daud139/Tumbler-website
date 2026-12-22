@@ -124,38 +124,43 @@
         });
       });
 
-      // Product image zoom uses the original full-resolution product assets.
-      const zoomOverlay = document.getElementById('product-zoom-overlay');
-      const zoomImage = document.getElementById('product-zoom-image');
-      const zoomCaption = document.getElementById('product-zoom-caption');
-      const zoomClose = document.getElementById('product-zoom-close');
-      function closeProductZoom() {
-        setVisible(zoomOverlay, false);
-        document.body.style.overflow = checkoutOverlay.hidden ? '' : 'hidden';
-        zoomImage.removeAttribute('src');
+      // Hover magnifier: zooms the exact area under the pointer without opening a modal.
+      const zoomLens = document.createElement('div');
+      zoomLens.className = 'product-hover-lens';
+      zoomLens.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(zoomLens);
+      let activeZoomImage = null;
+      const zoomFactor = 2.4;
+      function moveZoomLens(event) {
+        if (!activeZoomImage) return;
+        const rect = activeZoomImage.getBoundingClientRect();
+        const x = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
+        const y = Math.max(0, Math.min(rect.height, event.clientY - rect.top));
+        zoomLens.style.backgroundImage = 'url("' + (activeZoomImage.currentSrc || activeZoomImage.src) + '")';
+        zoomLens.style.backgroundSize = (rect.width * zoomFactor) + 'px ' + (rect.height * zoomFactor) + 'px';
+        zoomLens.style.backgroundPosition = (-(x * zoomFactor - 110)) + 'px ' + (-(y * zoomFactor - 110)) + 'px';
+        const lensX = Math.min(window.innerWidth - 236, Math.max(12, event.clientX + 24));
+        const lensY = Math.min(window.innerHeight - 236, Math.max(12, event.clientY + 24));
+        zoomLens.style.left = lensX + 'px';
+        zoomLens.style.top = lensY + 'px';
+      }
+      function hideZoomLens() {
+        activeZoomImage = null;
+        zoomLens.classList.remove('is-visible');
       }
       document.querySelectorAll('#gallery-duo img, #gallery-cream img, #gallery-black img').forEach(function (img) {
         img.classList.add('product-zoom-trigger');
-        img.setAttribute('tabindex', '0');
-        img.setAttribute('role', 'button');
-        img.setAttribute('aria-label', 'Zoom image: ' + (img.alt || 'Stanley tumbler'));
-        function openZoom() {
-          zoomImage.src = img.currentSrc || img.src;
-          zoomImage.alt = img.alt || 'Stanley tumbler product image';
-          zoomCaption.textContent = img.alt || 'Stanley tumbler';
-          setVisible(zoomOverlay, true);
-          document.body.style.overflow = 'hidden';
-          zoomClose.focus();
-        }
-        img.addEventListener('click', openZoom);
-        img.addEventListener('keydown', function (event) {
-          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openZoom(); }
+        img.addEventListener('pointerenter', function (event) {
+          if (event.pointerType === 'touch') return;
+          activeZoomImage = img;
+          zoomLens.classList.add('is-visible');
+          moveZoomLens(event);
         });
+        img.addEventListener('pointermove', moveZoomLens);
+        img.addEventListener('pointerleave', hideZoomLens);
       });
-      zoomClose.addEventListener('click', closeProductZoom);
-      zoomOverlay.addEventListener('click', function (event) {
-        if (event.target === zoomOverlay) closeProductZoom();
-      });
+      window.addEventListener('scroll', hideZoomLens, { passive: true });
+      window.addEventListener('blur', hideZoomLens);
 
       // Pairing selection
       const pairingOptions = document.querySelectorAll('.pairing-option');
@@ -267,8 +272,7 @@
       });
       document.addEventListener('keydown', function (e) {
         if (e.key !== 'Escape') return;
-        if (zoomOverlay && !zoomOverlay.hidden) closeProductZoom();
-        else if (!orderSuccessOverlay.hidden) closeOrderSuccess();
+        if (!orderSuccessOverlay.hidden) closeOrderSuccess();
         else if (!checkoutOverlay.hidden) closeCheckout();
         else if (!bagOverlay.hidden) closeBag();
       });
