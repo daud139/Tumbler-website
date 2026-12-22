@@ -17,7 +17,15 @@
       const bagQtyNum = document.getElementById('bag-qty-num');
       const bagQtyText = document.getElementById('bag-qty-text');
       const bagSubtotal = document.getElementById('bag-subtotal');
-      const checkoutToast = document.getElementById('checkout-toast');
+      const checkoutOverlay = document.getElementById('checkout-overlay');
+      const checkoutForm = document.getElementById('checkout-form');
+      const checkoutName = document.getElementById('checkout-name');
+      const checkoutTotal = document.getElementById('checkout-total');
+      const checkoutError = document.getElementById('checkout-error');
+      const placeOrderBtn = document.getElementById('place-order-btn');
+      const orderSuccessOverlay = document.getElementById('order-success-overlay');
+      const successName = document.getElementById('success-name');
+      const successOrderNumber = document.getElementById('success-order-number');
 
       function updateBuyBox() {
         const total = qty * 55;
@@ -143,7 +151,6 @@
       // Bag interactions
       function openBag() {
         updateBagUI();
-        setVisible(checkoutToast, false);
         setVisible(bagOverlay, true);
       }
 
@@ -151,10 +158,73 @@
         setVisible(bagOverlay, false);
       }
 
+      function openCheckout() {
+        if (bagCount === 0) bagCount = 1;
+        updateBagUI();
+        closeBag();
+        checkoutTotal.textContent = '$' + (bagCount * 55).toFixed(2);
+        setVisible(checkoutOverlay, true);
+        document.body.style.overflow = 'hidden';
+        setTimeout(function () {
+          if (checkoutName) checkoutName.focus();
+        }, 0);
+      }
+
+      function closeCheckout() {
+        setVisible(checkoutOverlay, false);
+        document.body.style.overflow = '';
+      }
+
+      function closeOrderSuccess() {
+        setVisible(orderSuccessOverlay, false);
+        document.body.style.overflow = '';
+      }
+
+      function showCheckoutError(message) {
+        checkoutError.textContent = message;
+        checkoutError.classList.remove('hidden');
+      }
+
+      function clearCheckoutError() {
+        checkoutError.textContent = '';
+        checkoutError.classList.add('hidden');
+      }
+
+      async function saveOrder(order) {
+        const config = window.SUPABASE_CONFIG;
+        if (!config || !config.url || !config.publishableKey) {
+          throw new Error('Supabase configuration is missing.');
+        }
+
+        const response = await fetch(config.url + '/rest/v1/orders', {
+          method: 'POST',
+          headers: {
+            apikey: config.publishableKey,
+            Authorization: 'Bearer ' + config.publishableKey,
+            'Content-Type': 'application/json',
+            Prefer: 'return=minimal'
+          },
+          body: JSON.stringify(order)
+        });
+
+        if (!response.ok) {
+          let detail = '';
+          try {
+            const errorBody = await response.json();
+            detail = errorBody.message || errorBody.details || errorBody.hint || '';
+          } catch (_) {
+            detail = '';
+          }
+          throw new Error(detail || 'Order could not be saved. Please try again.');
+        }
+      }
+
       // Ensure drawer starts strictly closed on page load
       closeBag();
       setVisible(bagItemCard, false);
-      setVisible(checkoutToast, false);
+      setVisible(checkoutOverlay, false);
+      setVisible(orderSuccessOverlay, false);
+      clearCheckoutError();
 
       const openBagBtn = document.getElementById('open-bag-btn');
       if (openBagBtn) openBagBtn.addEventListener('click', openBag);
@@ -163,7 +233,10 @@
         if (e.target === bagOverlay) closeBag();
       });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !bagOverlay.hidden) closeBag();
+        if (e.key !== 'Escape') return;
+        if (!orderSuccessOverlay.hidden) closeOrderSuccess();
+        else if (!checkoutOverlay.hidden) closeCheckout();
+        else if (!bagOverlay.hidden) closeBag();
       });
 
       document.getElementById('add-to-bag-btn').addEventListener('click', function () {
@@ -174,8 +247,7 @@
 
       document.getElementById('express-buy-btn').addEventListener('click', function () {
         if (bagCount === 0) bagCount = qty;
-        openBag();
-        setVisible(checkoutToast, true);
+        openCheckout();
       });
 
       document.getElementById('footer-claim-btn').addEventListener('click', function () {
@@ -204,8 +276,63 @@
 
       document.getElementById('checkout-btn').addEventListener('click', function () {
         if (bagCount === 0) bagCount = 1;
-        updateBagUI();
-        setVisible(checkoutToast, true);
+        openCheckout();
+      });
+
+      document.getElementById('checkout-close-btn').addEventListener('click', closeCheckout);
+      checkoutOverlay.addEventListener('click', function (e) {
+        if (e.target === checkoutOverlay) closeCheckout();
+      });
+
+      checkoutForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearCheckoutError();
+
+        const formData = new FormData(checkoutForm);
+        const submittedName = String(formData.get('fullName') || '').trim();
+        const orderReference = 'ST-' + Date.now().toString().slice(-8) + '-' + Math.floor(1000 + Math.random() * 9000);
+        const order = {
+          order_reference: orderReference,
+          full_name: submittedName,
+          phone: String(formData.get('phone') || '').trim(),
+          email: String(formData.get('email') || '').trim(),
+          address: String(formData.get('address') || '').trim(),
+          city: String(formData.get('city') || '').trim(),
+          postal_code: String(formData.get('postalCode') || '').trim(),
+          delivery_note: String(formData.get('note') || '').trim() || null,
+          payment_method: 'Cash on Delivery',
+          pairing: selectedPairing,
+          quantity: bagCount,
+          gift_box: giftBox,
+          order_total: bagCount * 55,
+          status: 'new'
+        };
+
+        placeOrderBtn.disabled = true;
+        placeOrderBtn.textContent = 'Saving Order...';
+
+        saveOrder(order)
+          .then(function () {
+            successName.textContent = submittedName || 'customer';
+            successOrderNumber.textContent = orderReference;
+            setVisible(checkoutOverlay, false);
+            setVisible(orderSuccessOverlay, true);
+            checkoutForm.reset();
+            bagCount = 0;
+            updateBagUI();
+          })
+          .catch(function (error) {
+            showCheckoutError(error.message || 'Order could not be saved. Please try again.');
+          })
+          .finally(function () {
+            placeOrderBtn.disabled = false;
+            placeOrderBtn.textContent = 'Place COD Order';
+          });
+      });
+
+      document.getElementById('order-success-close').addEventListener('click', closeOrderSuccess);
+      orderSuccessOverlay.addEventListener('click', function (e) {
+        if (e.target === orderSuccessOverlay) closeOrderSuccess();
       });
 
       // Anatomy interactive layers
@@ -224,7 +351,7 @@
           desc: 'A precision-molded silicone gasket grips the reusable straw so it stays centered and splash-free on bumpy commutes, treadmills, or gravel roads.',
           material: 'Food-Grade Silicone',
           care: 'Removable Ring',
-          img: './assets/tumbler-black.jpg'
+          img: './assets/tumbler-black.png'
         },
         wall: {
           badge: 'Layer 03 · Thermal Core',
@@ -240,7 +367,7 @@
           desc: 'Contoured with a soft-touch inner insert so carrying 40 oz of ice water feels balanced and effortless from your car to your desk.',
           material: 'Textured Polymer',
           care: 'Sweat-Free Grip',
-          img: './assets/tumbler-black.jpg'
+          img: './assets/tumbler-black.png'
         },
         base: {
           badge: 'Layer 05 · Universal Fit',

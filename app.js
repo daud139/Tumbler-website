@@ -274,11 +274,13 @@
       backToTop.classList.toggle("is-visible", window.scrollY >= stageBottom + 120);
     }
 
-    // Highlight active section while scrolling
+    // Highlight only when the section reaches the navbar, not while the
+    // hero or the previous section is still occupying the viewport.
     let activeId = "";
-    const probeY = window.scrollY + 140;
+    const probeY = window.scrollY + 68;
     for (const sec of navSections) {
-      if (probeY >= sec.offsetTop) activeId = sec.id;
+      const sectionTop = sec.getBoundingClientRect().top + window.scrollY;
+      if (probeY >= sectionTop) activeId = sec.id;
     }
     navLinks.forEach((link) => {
       const target = (link.getAttribute("href") || "").replace(/^#/, "");

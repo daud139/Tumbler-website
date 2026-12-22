@@ -144,6 +144,12 @@ body {
   transform: scaleX(1);
 }
 
+/* Keep hero navigation clean; show the orange underline only when a
+   storefront section is active. */
+.top-nav:not(.is-light) .nav-link:hover::after {
+  transform: scaleX(0);
+}
+
 .top-nav.is-light .nav-link {
   color: rgba(20, 22, 25, 0.68);
 }
@@ -404,7 +410,7 @@ body {
 /* Scroll stage */
 .stage {
   position: relative;
-  height: 540vh;
+  height: 300vh;
   background: var(--bg);
 }
 

@@ -84,11 +84,6 @@
   display: none !important;
 }
 
-/* Blend pure-white studio cutout seamlessly onto warm ivory/cream cards */
-.storefront-wrapper img[src$="tumbler-black.jpg"] {
-  mix-blend-mode: multiply;
-}
-
 /* Icon alignment */
 .material-symbols-outlined,
 .material-symbols-rounded,
@@ -161,6 +156,37 @@ details > summary::-webkit-details-marker {
 .storefront-wrapper footer.bg-light-surface-container-lowest {
   background: linear-gradient(180deg, #F7F3EC 0%, #EFE8DD 100%) !important;
   border-top-color: rgba(176, 111, 67, 0.16) !important;
+}
+
+footer .footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  color: #565048;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+footer .footer-link .material-symbols-outlined {
+  width: 1.1rem;
+  height: 1.1rem;
+  font-size: 1.1rem;
+  color: #B06F43;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+footer .footer-link:hover {
+  color: #1A1918;
+  transform: translateY(-1px);
+}
+
+footer .footer-link:hover .material-symbols-outlined {
+  color: #8D552E;
+  transform: scale(1.08);
 }
 
 /* ----------------------------------------------------------------------------
@@ -572,6 +598,27 @@ details > summary::-webkit-details-marker {
     box-shadow 0.24s ease;
 }
 
+.storefront-wrapper .temp-mode-btn:hover {
+  transform: translateY(-2px);
+  background: #B06F43 !important;
+  border-color: #B06F43 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 18px -10px rgba(176, 111, 67, 0.58);
+}
+
+.storefront-wrapper .temp-mode-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.storefront-wrapper .routine-panel a[href="#combo"] {
+  color: #FFFFFF !important;
+}
+
+.storefront-wrapper .routine-panel a[href="#combo"]:hover {
+  color: #FFFFFF !important;
+  background: #8D552E !important;
+}
+
 .storefront-wrapper .helpful-btn {
   background: rgba(255, 253, 249, 0.72) !important;
   border-color: rgba(176, 111, 67, 0.22) !important;
@@ -651,6 +698,27 @@ details > summary::-webkit-details-marker {
 #checkout-toast:not([hidden]) {
   border-radius: 16px !important;
   animation: toastPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#checkout-overlay:not([hidden]),
+#order-success-overlay:not([hidden]) {
+  animation: backdropFade 0.24s ease both;
+}
+
+#checkout-overlay:not([hidden]) > section,
+#order-success-overlay:not([hidden]) > section {
+  animation: modalPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @keyframes fadeSlideUp {

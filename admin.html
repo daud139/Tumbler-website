@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>STANLEY Admin — Orders</title>
+  <link rel="icon" type="image/webp" href="./assets/favicon.webp">
+  <link rel="shortcut icon" type="image/webp" href="./assets/favicon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined&family=Wix+Madefor+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./admin.css?v=1">
+</head>
+<body>
+  <main id="login-view" class="login-view">
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="login-brand">
+        <span class="brand-mark">STANLEY</span>
+        <span class="brand-tag">ADMIN PORTAL</span>
+      </div>
+      <div>
+        <p class="eyebrow">Secure order access</p>
+        <h1 id="login-title">Welcome back</h1>
+        <p class="login-copy">Sign in with your Supabase admin account to view website orders.</p>
+      </div>
+      <form id="login-form" class="login-form">
+        <label>
+          Email address
+          <input id="login-email" name="email" type="email" autocomplete="username" required>
+        </label>
+        <label>
+          Password
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <p id="login-error" class="form-error" role="alert" aria-live="polite"></p>
+        <button id="login-submit" type="submit">Sign in to dashboard</button>
+      </form>
+      <p class="login-footnote">Access is protected by Supabase authentication and row-level security.</p>
+    </section>
+  </main>
+
+  <div id="dashboard-view" class="dashboard-view" hidden>
+    <header class="admin-header">
+      <a class="admin-brand" href="./admin.html" aria-label="STANLEY admin dashboard">
+        <span>STANLEY</span>
+        <small>ORDERS ADMIN</small>
+      </a>
+      <div class="header-actions">
+        <span id="admin-email" class="admin-email"></span>
+        <button id="logout-btn" type="button" class="logout-btn">
+          <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+          Log out
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard-shell">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">Live storefront data</p>
+          <h1>Orders dashboard</h1>
+          <p>Review every Cash on Delivery order placed on your website.</p>
+        </div>
+        <button id="refresh-btn" type="button" class="refresh-btn">
+          <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+          Refresh orders
+        </button>
+      </section>
+
+      <section class="stats-grid" aria-label="Order summary">
+        <article class="stat-card">
+          <span class="stat-icon"><span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span></span>
+          <div><span>Total orders</span><strong id="stat-total">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon"><span class="material-symbols-outlined" aria-hidden="true">today</span></span>
+          <div><span>Today</span><strong id="stat-today">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon"><span class="material-symbols-outlined" aria-hidden="true">payments</span></span>
+          <div><span>COD revenue</span><strong id="stat-revenue">$0.00</strong></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span></span>
+          <div><span>Units ordered</span><strong id="stat-units">0</strong></div>
+        </article>
+      </section>
+
+      <section class="orders-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>All orders</h2>
+            <p id="orders-count">Loading orders...</p>
+          </div>
+          <div class="panel-tools">
+            <label class="search-field">
+              <span class="material-symbols-outlined" aria-hidden="true">search</span>
+              <input id="order-search" type="search" placeholder="Search name, phone, reference..." aria-label="Search orders">
+            </label>
+            <label class="filter-field">
+              <span>Status</span>
+              <select id="status-filter" aria-label="Filter orders by status">
+                <option value="all">All statuses</option>
+                <option value="new">New</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p id="orders-error" class="orders-error" role="alert" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Payment</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th><span class="sr-only">Details</span></th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+          <div id="orders-empty" class="orders-empty" hidden>
+            <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
+            <h3>No orders found</h3>
+            <p>Orders matching your filters will appear here.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="order-modal" class="modal-overlay" hidden>
+    <section class="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">Order details</p>
+          <h2 id="order-modal-title">Order</h2>
+        </div>
+        <button id="modal-close" type="button" aria-label="Close order details">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="order-modal-content" class="modal-content"></div>
+    </section>
+  </div>
+
+  <script src="./supabase-config.js?v=1" defer></script>
+  <script src="./admin.js?v=1" defer></script>
+</body>
+</html>
