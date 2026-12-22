@@ -1,0 +1,448 @@
+
+    (function () {
+      let selectedPairing = 'Cream Ivory + Matte Black';
+      let qty = 1;
+      let bagCount = 0;
+      let giftBox = false;
+
+      const qtyValueEl = document.getElementById('qty-value');
+      const addToBagLabel = document.getElementById('add-to-bag-label');
+      const selectedPairingLabel = document.getElementById('selected-pairing-label');
+      const bagCountEl = document.getElementById('bag-count');
+      const bagOverlay = document.getElementById('bag-overlay');
+      const bagEmptyState = document.getElementById('bag-empty-state');
+      const bagItemCard = document.getElementById('bag-item-card');
+      const bagPairingText = document.getElementById('bag-pairing-text');
+      const bagGiftNote = document.getElementById('bag-gift-note');
+      const bagQtyNum = document.getElementById('bag-qty-num');
+      const bagQtyText = document.getElementById('bag-qty-text');
+      const bagSubtotal = document.getElementById('bag-subtotal');
+      const checkoutToast = document.getElementById('checkout-toast');
+
+      function updateBuyBox() {
+        const total = qty * 55;
+        qtyValueEl.textContent = String(qty);
+        addToBagLabel.textContent = 'Add Combo to Bag — $' + total;
+      }
+
+      function setVisible(el, visible) {
+        if (!el) return;
+        el.hidden = !visible;
+        if (visible) {
+          el.style.removeProperty('display');
+        } else {
+          el.style.setProperty('display', 'none', 'important');
+        }
+      }
+
+      function updateBagUI() {
+        if (bagCountEl) bagCountEl.textContent = String(bagCount);
+        const subtotal = bagCount * 55;
+        bagSubtotal.textContent = '$' + subtotal.toFixed(2);
+        if (bagCount > 0) {
+          setVisible(bagEmptyState, false);
+          setVisible(bagItemCard, true);
+          bagPairingText.textContent = selectedPairing;
+          setVisible(bagGiftNote, giftBox);
+          bagQtyNum.textContent = String(bagCount);
+          bagQtyText.textContent = '$' + subtotal.toFixed(2);
+        } else {
+          setVisible(bagEmptyState, true);
+          setVisible(bagItemCard, false);
+        }
+      }
+
+      // Quantity stepper
+      document.getElementById('qty-minus').addEventListener('click', function () {
+        if (qty > 1) {
+          qty -= 1;
+          updateBuyBox();
+        }
+      });
+      document.getElementById('qty-plus').addEventListener('click', function () {
+        if (qty < 10) {
+          qty += 1;
+          updateBuyBox();
+        }
+      });
+
+      // Gift box toggle
+      const giftToggle = document.getElementById('gift-box-toggle');
+      const giftStatus = document.getElementById('gift-box-status');
+      giftToggle.addEventListener('click', function () {
+        giftBox = !giftBox;
+        giftToggle.setAttribute('aria-checked', String(giftBox));
+        if (giftBox) {
+          giftToggle.classList.remove('bg-light-surface-container-low', 'text-light-on-surface-variant', 'border-light-outline-variant');
+          giftToggle.classList.add('bg-success', 'text-on-success', 'border-success');
+          giftStatus.textContent = 'Added';
+        } else {
+          giftToggle.classList.remove('bg-success', 'text-on-success', 'border-success');
+          giftToggle.classList.add('bg-light-surface-container-low', 'text-light-on-surface-variant', 'border-light-outline-variant');
+          giftStatus.textContent = 'Add Free';
+        }
+      });
+
+      // Helper to replay a crisp CSS animation cleanly
+      function replayAnim(el, cls) {
+        if (!el) return;
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+      }
+
+      // Gallery switcher helper
+      const galleryViews = ['gallery-duo', 'gallery-cream', 'gallery-black'];
+      const galleryThumbs = document.querySelectorAll('.gallery-thumb');
+      function switchGallery(targetId) {
+        galleryViews.forEach(function (id) {
+          const el = document.getElementById(id);
+          const show = (id === targetId);
+          el.hidden = !show;
+          if (show) replayAnim(el, 'is-swap-in');
+        });
+        galleryThumbs.forEach(function (t) {
+          const isMatch = t.getAttribute('data-gallery-target') === targetId;
+          t.classList.toggle('border-2', isMatch);
+          t.classList.toggle('border-light-primary', isMatch);
+          t.classList.toggle('border', !isMatch);
+          t.classList.toggle('border-light-outline-variant', !isMatch);
+        });
+      }
+
+      galleryThumbs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchGallery(btn.getAttribute('data-gallery-target'));
+        });
+      });
+
+      // Pairing selection
+      const pairingOptions = document.querySelectorAll('.pairing-option');
+      pairingOptions.forEach(function (card) {
+        function selectCard() {
+          pairingOptions.forEach(function (c) {
+            c.classList.remove('border-2', 'border-light-primary', 'bg-light-surface-container-low');
+            c.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+          });
+          card.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+          card.classList.add('border-2', 'border-light-primary', 'bg-light-surface-container-low');
+          selectedPairing = card.getAttribute('data-pairing');
+          selectedPairingLabel.textContent = selectedPairing;
+          const gal = card.getAttribute('data-gallery');
+          if (gal) switchGallery(gal);
+        }
+        card.addEventListener('click', selectCard);
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectCard();
+          }
+        });
+      });
+
+      // Bag interactions
+      function openBag() {
+        updateBagUI();
+        setVisible(checkoutToast, false);
+        setVisible(bagOverlay, true);
+      }
+
+      function closeBag() {
+        setVisible(bagOverlay, false);
+      }
+
+      // Ensure drawer starts strictly closed on page load
+      closeBag();
+      setVisible(bagItemCard, false);
+      setVisible(checkoutToast, false);
+
+      const openBagBtn = document.getElementById('open-bag-btn');
+      if (openBagBtn) openBagBtn.addEventListener('click', openBag);
+      document.getElementById('close-bag-btn').addEventListener('click', closeBag);
+      bagOverlay.addEventListener('click', function (e) {
+        if (e.target === bagOverlay) closeBag();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !bagOverlay.hidden) closeBag();
+      });
+
+      document.getElementById('add-to-bag-btn').addEventListener('click', function () {
+        bagCount += qty;
+        replayAnim(openBagBtn, 'is-popping');
+        openBag();
+      });
+
+      document.getElementById('express-buy-btn').addEventListener('click', function () {
+        if (bagCount === 0) bagCount = qty;
+        openBag();
+        setVisible(checkoutToast, true);
+      });
+
+      document.getElementById('footer-claim-btn').addEventListener('click', function () {
+        bagCount += 1;
+        openBag();
+      });
+
+      document.getElementById('bag-quick-add').addEventListener('click', function () {
+        bagCount = 1;
+        updateBagUI();
+      });
+
+      document.getElementById('bag-qty-minus').addEventListener('click', function () {
+        if (bagCount > 0) {
+          bagCount -= 1;
+          updateBagUI();
+        }
+      });
+
+      document.getElementById('bag-qty-plus').addEventListener('click', function () {
+        if (bagCount < 10) {
+          bagCount += 1;
+          updateBagUI();
+        }
+      });
+
+      document.getElementById('checkout-btn').addEventListener('click', function () {
+        if (bagCount === 0) bagCount = 1;
+        updateBagUI();
+        setVisible(checkoutToast, true);
+      });
+
+      // Anatomy interactive layers
+      const anatomyData = {
+        lid: {
+          badge: 'Layer 01 · Top Assembly',
+          title: 'FlowState™ 3-Position Rotating Lid',
+          desc: 'A smooth rotating cover gives you three ways to drink: a straw opening designed to resist splashes, a direct sip opening for hot coffee, and a full-cover top to lock in temperature during transit.',
+          material: 'BPA-Free Tritan',
+          care: 'Top-Rack Safe',
+          img: './assets/tumbler-cream.png'
+        },
+        seal: {
+          badge: 'Layer 02 · Splash Protection',
+          title: 'Silicone Straw & Splash Seal',
+          desc: 'A precision-molded silicone gasket grips the reusable straw so it stays centered and splash-free on bumpy commutes, treadmills, or gravel roads.',
+          material: 'Food-Grade Silicone',
+          care: 'Removable Ring',
+          img: './assets/tumbler-black.jpg'
+        },
+        wall: {
+          badge: 'Layer 03 · Thermal Core',
+          title: 'Double-Wall Vacuum Insulation',
+          desc: 'Two layers of 90% recycled 18/8 stainless steel separated by a vacuum chamber eliminate heat transfer and exterior sweat—keeping ice solid for 48 hours.',
+          material: '18/8 Recycled Steel',
+          care: 'Lifetime Warranty',
+          img: './assets/tumbler-cream.png'
+        },
+        handle: {
+          badge: 'Layer 04 · Ergonomics',
+          title: 'Comfort-Grip Wide Handle',
+          desc: 'Contoured with a soft-touch inner insert so carrying 40 oz of ice water feels balanced and effortless from your car to your desk.',
+          material: 'Textured Polymer',
+          care: 'Sweat-Free Grip',
+          img: './assets/tumbler-black.jpg'
+        },
+        base: {
+          badge: 'Layer 05 · Universal Fit',
+          title: '3.1" Tapered Cupholder Base',
+          desc: 'While the upper body holds a massive 40 oz, the lower 4 inches taper cleanly to 3.1 inches to drop straight into standard car and gym cupholders.',
+          material: 'Powder-Coated Steel',
+          care: 'Chip-Resistant',
+          img: './assets/tumbler-cream.png'
+        }
+      };
+
+      const anatomyBtns = document.querySelectorAll('.anatomy-btn');
+      const anatomyImg = document.getElementById('anatomy-img');
+      const anatomyBadge = document.getElementById('anatomy-badge');
+      const anatomyTitle = document.getElementById('anatomy-title');
+      const anatomyDesc = document.getElementById('anatomy-desc');
+      const anatomyMaterial = document.getElementById('anatomy-material');
+      const anatomyCare = document.getElementById('anatomy-care');
+
+      anatomyBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const part = anatomyData[btn.getAttribute('data-part')];
+          if (!part) return;
+          anatomyBtns.forEach(function (b) {
+            b.classList.remove('border-2', 'border-light-primary', 'bg-light-surface-container-low');
+            b.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+            const num = b.querySelector('span');
+            if (num) {
+              num.classList.remove('bg-light-primary', 'text-light-on-primary');
+              num.classList.add('bg-light-surface-container', 'text-light-on-surface');
+            }
+          });
+          btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+          btn.classList.add('border-2', 'border-light-primary', 'bg-light-surface-container-low');
+          const activeNum = btn.querySelector('span');
+          if (activeNum) {
+            activeNum.classList.remove('bg-light-surface-container', 'text-light-on-surface');
+            activeNum.classList.add('bg-light-primary', 'text-light-on-primary');
+          }
+
+          anatomyBadge.textContent = part.badge;
+          anatomyTitle.textContent = part.title;
+          anatomyDesc.textContent = part.desc;
+          anatomyMaterial.textContent = part.material;
+          anatomyCare.textContent = part.care;
+          anatomyImg.src = part.img;
+          replayAnim(anatomyImg, 'is-swap-in');
+          replayAnim(anatomyTitle, 'is-swap-in');
+        });
+      });
+
+      // Temperature mode toggle
+      const tempModes = {
+        iced: {
+          icon: 'ac_unit',
+          title: '48 Hours Solid Ice Retention',
+          desc: 'Tested at 72°F ambient room temperature with a full 40 oz load of ice water.',
+          badge: '32°F – 38°F'
+        },
+        cold: {
+          icon: 'water_drop',
+          title: '11 Hours Chilled Cold Brew',
+          desc: 'Zero exterior condensation on your desk, laptop sleeve, or gym bag.',
+          badge: '39°F – 46°F'
+        },
+        hot: {
+          icon: 'local_cafe',
+          title: '7 Hours Steaming Hot Coffee',
+          desc: 'Rotate the FlowState™ lid to the direct sip opening for hot morning brews.',
+          badge: '145°F – 165°F'
+        }
+      };
+
+      const tempModeBtns = document.querySelectorAll('.temp-mode-btn');
+      tempModeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const data = tempModes[btn.getAttribute('data-temp-mode')];
+          if (!data) return;
+          tempModeBtns.forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('text-light-on-surface-variant');
+          });
+          btn.classList.remove('text-light-on-surface-variant');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          document.getElementById('temp-icon').textContent = data.icon;
+          document.getElementById('temp-title').textContent = data.title;
+          document.getElementById('temp-desc').textContent = data.desc;
+          document.getElementById('temp-badge').textContent = data.badge;
+          replayAnim(document.getElementById('temp-title'), 'is-swap-in');
+          replayAnim(document.getElementById('temp-badge'), 'is-popping');
+        });
+      });
+
+      // Spec Tabs
+      const specTabs = document.querySelectorAll('.spec-tab');
+      const specPanels = document.querySelectorAll('.spec-panel');
+      specTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('aria-controls');
+          specTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.tabIndex = -1;
+            t.classList.remove('border-light-primary', 'text-light-primary');
+            t.classList.add('border-transparent', 'text-light-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.tabIndex = 0;
+          tab.classList.remove('border-transparent', 'text-light-on-surface-variant');
+          tab.classList.add('border-light-primary', 'text-light-primary');
+          specPanels.forEach(function (p) {
+            p.hidden = (p.id !== target);
+          });
+        });
+      });
+
+      // Routine Tabs
+      const routineTabs = document.querySelectorAll('.routine-tab');
+      const routinePanels = document.querySelectorAll('.routine-panel');
+      routineTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('aria-controls');
+          routineTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.tabIndex = -1;
+            t.classList.remove('bg-light-surface-container-lowest', 'text-light-primary', 'border-light-outline-variant');
+            t.classList.add('text-light-on-surface-variant', 'border-transparent');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.tabIndex = 0;
+          tab.classList.remove('text-light-on-surface-variant', 'border-transparent');
+          tab.classList.add('bg-light-surface-container-lowest', 'text-light-primary', 'border-light-outline-variant');
+          routinePanels.forEach(function (p) {
+            p.hidden = (p.id !== target);
+          });
+        });
+      });
+
+      // Review filters & helpful counters
+      const reviewBtns = document.querySelectorAll('.review-filter-btn');
+      const reviewCards = document.querySelectorAll('.review-card');
+      reviewBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-review-filter');
+          reviewBtns.forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface-variant');
+          });
+          btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface-variant');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          reviewCards.forEach(function (card) {
+            card.hidden = (filter !== 'all' && card.getAttribute('data-review-cat') !== filter);
+          });
+        });
+      });
+
+      document.querySelectorAll('.helpful-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.getAttribute('data-voted') === 'true') return;
+          btn.setAttribute('data-voted', 'true');
+          const countEl = btn.querySelector('.helpful-count');
+          countEl.textContent = String(Number(countEl.textContent) + 1);
+          btn.classList.add('border-light-primary', 'text-light-primary');
+          replayAnim(btn, 'is-popping');
+        });
+      });
+
+      // FAQ Expand/Collapse All
+      const toggleFaqBtn = document.getElementById('toggle-all-faq');
+      const toggleFaqLabel = document.getElementById('toggle-all-faq-label');
+      let allFaqOpen = false;
+      toggleFaqBtn.addEventListener('click', function () {
+        allFaqOpen = !allFaqOpen;
+        document.querySelectorAll('.faq-item').forEach(function (d) {
+          d.open = allFaqOpen;
+        });
+        toggleFaqLabel.textContent = allFaqOpen ? 'Collapse All' : 'Expand All';
+      });
+
+      // Scroll-reveal animations
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        revealEls.forEach(function (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.92) {
+            el.setAttribute('data-reveal', 'visible');
+          } else {
+            el.setAttribute('data-reveal', 'pending');
+          }
+        });
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.setAttribute('data-reveal', 'visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealEls.forEach(function (el) {
+          if (el.getAttribute('data-reveal') === 'pending') {
+            observer.observe(el);
+          }
+        });
+      }
+    })();
+  

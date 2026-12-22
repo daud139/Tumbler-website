@@ -1,0 +1,832 @@
+/* ============================================================================
+   Stanley Tumbler — Luxury Storefront Design System & Motion
+   Palette: Warm Ivory (#FAF8F4) × Cream (#F4EFE7) × Beige (#ECE4D8)
+            Charcoal (#1A1918) × Muted Copper (#B06F43) × Antique Bronze (#8D552E)
+   ============================================================================ */
+
+/* Scoped base reset (Tailwind preflight disabled globally to protect hero stage) */
+.storefront-wrapper {
+  position: relative;
+  line-height: 1.58;
+  -webkit-text-size-adjust: 100%;
+  font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(180deg, #FAF8F4 0%, #F5F0E8 48%, #FAF8F4 100%);
+  color: #1A1918;
+  overflow-x: clip;
+}
+
+.storefront-wrapper *,
+.storefront-wrapper ::before,
+.storefront-wrapper ::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: rgba(176, 111, 67, 0.16);
+}
+
+.storefront-wrapper h1,
+.storefront-wrapper h2,
+.storefront-wrapper h3,
+.storefront-wrapper h4,
+.storefront-wrapper h5,
+.storefront-wrapper h6,
+.storefront-wrapper p,
+.storefront-wrapper blockquote,
+.storefront-wrapper figure,
+.storefront-wrapper ul,
+.storefront-wrapper ol,
+.storefront-wrapper dl,
+.storefront-wrapper dd {
+  margin: 0;
+}
+
+.storefront-wrapper ul,
+.storefront-wrapper ol {
+  list-style: none;
+  padding: 0;
+}
+
+.storefront-wrapper img,
+.storefront-wrapper svg {
+  display: block;
+  max-width: 100%;
+}
+
+.storefront-wrapper button,
+.storefront-wrapper input,
+.storefront-wrapper select,
+.storefront-wrapper textarea {
+  font-family: inherit;
+  font-size: 100%;
+  line-height: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+.storefront-wrapper button {
+  background-color: transparent;
+  background-image: none;
+  cursor: pointer;
+}
+
+.storefront-wrapper a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+.storefront-wrapper summary {
+  display: list-item;
+  list-style: none;
+}
+
+.storefront-wrapper [hidden] {
+  display: none !important;
+}
+
+/* Blend pure-white studio cutout seamlessly onto warm ivory/cream cards */
+.storefront-wrapper img[src$="tumbler-black.jpg"] {
+  mix-blend-mode: multiply;
+}
+
+/* Icon alignment */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ----------------------------------------------------------------------------
+   Section Ambient Gradients & Organic Flow
+   ---------------------------------------------------------------------------- */
+.storefront-wrapper #combo {
+  position: relative;
+}
+
+.storefront-wrapper #anatomy {
+  background: linear-gradient(180deg, #FCFBF8 0%, #F4EFE7 100%) !important;
+  border-color: rgba(176, 111, 67, 0.14) !important;
+}
+
+.storefront-wrapper #specs {
+  background: linear-gradient(135deg, #F3EDE3 0%, #FAF7F2 55%, #EFE6DA 100%) !important;
+  border-color: rgba(176, 111, 67, 0.14) !important;
+}
+
+.storefront-wrapper #routines {
+  position: relative;
+}
+
+.storefront-wrapper #reviews {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 58% 72% at 12% 18%, rgba(212, 162, 118, 0.16) 0%, rgba(212, 162, 118, 0) 65%),
+    radial-gradient(ellipse 52% 68% at 88% 82%, rgba(176, 111, 67, 0.14) 0%, rgba(176, 111, 67, 0) 62%),
+    linear-gradient(160deg, #F2EBE0 0%, #F8F4ED 50%, #EFE6D9 100%) !important;
+  border-color: rgba(176, 111, 67, 0.16) !important;
+}
+
+.storefront-wrapper #reviews::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  left: 35%;
+  width: 520px;
+  height: 520px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 252, 246, 0.55) 0%, rgba(255, 252, 246, 0) 70%);
+  pointer-events: none;
+  animation: orbDriftSlow 14s ease-in-out infinite alternate;
+}
+
+.storefront-wrapper #reviews > div {
+  position: relative;
+  z-index: 1;
+}
+
+.storefront-wrapper footer.bg-light-surface-container-lowest {
+  background: linear-gradient(180deg, #F7F3EC 0%, #EFE8DD 100%) !important;
+  border-top-color: rgba(176, 111, 67, 0.16) !important;
+}
+
+/* ----------------------------------------------------------------------------
+   1. Luxury Testimonial Cards (.review-card)
+      Warm ivory / cream / beige / subtle copper gradients + 24px radius + glass
+   ---------------------------------------------------------------------------- */
+.storefront-wrapper .review-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px !important;
+  padding: 1.85rem 1.75rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.82) !important;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(196, 134, 86, 0.14) 0%, rgba(196, 134, 86, 0) 56%),
+    linear-gradient(155deg, rgba(255, 253, 249, 0.88) 0%, rgba(246, 239, 228, 0.82) 58%, rgba(235, 224, 208, 0.78) 100%) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 0 0 1px rgba(176, 111, 67, 0.11),
+    0 16px 36px -18px rgba(58, 38, 22, 0.18),
+    0 4px 12px -4px rgba(58, 38, 22, 0.06);
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease !important;
+}
+
+/* Individual nuanced tone progression across the 3 testimonial cards */
+.storefront-wrapper .review-card:nth-child(2) {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(184, 115, 68, 0.16) 0%, rgba(184, 115, 68, 0) 58%),
+    linear-gradient(155deg, rgba(252, 248, 241, 0.9) 0%, rgba(242, 232, 217, 0.84) 60%, rgba(229, 214, 194, 0.8) 100%) !important;
+}
+
+.storefront-wrapper .review-card:nth-child(3) {
+  background:
+    radial-gradient(circle at 88% 92%, rgba(176, 111, 67, 0.17) 0%, rgba(176, 111, 67, 0) 55%),
+    linear-gradient(155deg, rgba(255, 252, 247, 0.9) 0%, rgba(244, 237, 226, 0.84) 55%, rgba(233, 221, 204, 0.8) 100%) !important;
+}
+
+/* Subtle decorative copper quote watermark */
+.storefront-wrapper .review-card::before {
+  content: "“";
+  position: absolute;
+  top: -10px;
+  right: 18px;
+  font-family: "Wix Madefor Display", Georgia, serif;
+  font-size: 6.5rem;
+  line-height: 1;
+  color: rgba(176, 111, 67, 0.11);
+  pointer-events: none;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+
+/* Soft diagonal shimmer sweep on hover */
+.storefront-wrapper .review-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 250, 242, 0.38) 45%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.storefront-wrapper .review-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.storefront-wrapper .review-card footer {
+  border-top-color: rgba(176, 111, 67, 0.16) !important;
+  padding-top: 1rem !important;
+}
+
+.storefront-wrapper .review-card:hover {
+  transform: translateY(-7px) scale(1.016) !important;
+  border-color: rgba(184, 115, 68, 0.34) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 0 0 1px rgba(176, 111, 67, 0.22),
+    0 28px 54px -20px rgba(72, 44, 22, 0.24),
+    0 10px 22px -10px rgba(176, 111, 67, 0.18);
+}
+
+.storefront-wrapper .review-card:hover::before {
+  transform: translateY(4px) scale(1.06);
+  color: rgba(176, 111, 67, 0.19);
+}
+
+.storefront-wrapper .review-card:hover::after {
+  transform: translateX(110%);
+}
+
+/* ----------------------------------------------------------------------------
+   2. Consistent Premium Curved Surfaces Across All Sections
+   ---------------------------------------------------------------------------- */
+/* Combo gallery showcase pedestal */
+.storefront-wrapper #combo > div > div:first-child > div:first-child {
+  border-radius: 26px !important;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255, 253, 248, 0.96) 0%, rgba(242, 235, 224, 0.88) 70%, rgba(234, 224, 210, 0.85) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow:
+    0 0 0 1px rgba(176, 111, 67, 0.12),
+    0 22px 48px -24px rgba(45, 32, 20, 0.18);
+}
+
+/* Gallery thumbnail cards */
+.storefront-wrapper .gallery-thumb {
+  border-radius: 18px !important;
+  background: linear-gradient(155deg, #FFFDF9 0%, #F3ECE2 100%);
+  box-shadow: 0 6px 16px -10px rgba(45, 32, 20, 0.14);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.storefront-wrapper .gallery-thumb:hover {
+  transform: translateY(-3px) scale(1.025);
+  box-shadow: 0 14px 28px -12px rgba(72, 44, 22, 0.22);
+}
+
+/* Combo pairing option cards */
+.storefront-wrapper .pairing-option {
+  border-radius: 18px !important;
+  background: linear-gradient(155deg, rgba(255, 253, 249, 0.94) 0%, rgba(244, 238, 228, 0.86) 100%);
+  box-shadow: 0 6px 18px -12px rgba(45, 32, 20, 0.14);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    background 0.25s ease;
+}
+
+.storefront-wrapper .pairing-option:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -14px rgba(72, 44, 22, 0.2);
+}
+
+/* Anatomy buttons & preview panel */
+.storefront-wrapper .anatomy-btn {
+  border-radius: 18px !important;
+  box-shadow: 0 6px 16px -12px rgba(45, 32, 20, 0.14);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    background-color 0.25s ease;
+}
+
+.storefront-wrapper .anatomy-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -14px rgba(72, 44, 22, 0.2);
+}
+
+.storefront-wrapper #anatomy img {
+  border-radius: 22px;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.storefront-wrapper #anatomy img:hover {
+  transform: translateY(-5px) scale(1.02);
+  filter: drop-shadow(0 20px 26px rgba(45, 32, 20, 0.15));
+}
+
+/* Specs & routines panels */
+.storefront-wrapper #specs .rounded-lg,
+.storefront-wrapper .routine-panel > div {
+  border-radius: 24px !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.85) inset,
+    0 14px 34px -20px rgba(45, 32, 20, 0.15);
+}
+
+.storefront-wrapper .routine-panel img {
+  border-radius: 22px !important;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.storefront-wrapper .routine-panel:hover img {
+  transform: scale(1.04);
+}
+
+/* Segmented tab bars */
+.storefront-wrapper [role="tablist"],
+.storefront-wrapper [role="group"] {
+  border-radius: 999px !important;
+  box-shadow: 0 4px 14px -8px rgba(45, 32, 20, 0.12);
+}
+
+/* FAQ accordion luxury rounded group */
+.storefront-wrapper [data-component-id="accordion-group"] {
+  border-radius: 24px !important;
+  overflow: hidden;
+  border: 1px solid rgba(176, 111, 67, 0.16) !important;
+  background: linear-gradient(160deg, rgba(255, 253, 249, 0.94) 0%, rgba(246, 240, 231, 0.88) 100%) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 18px 40px -22px rgba(45, 32, 20, 0.16);
+}
+
+.storefront-wrapper .faq-item {
+  transition: background-color 0.25s ease;
+}
+
+.storefront-wrapper .faq-item summary {
+  cursor: pointer;
+  transition: background-color 0.22s ease;
+}
+
+.storefront-wrapper .faq-item summary:hover {
+  background-color: rgba(176, 111, 67, 0.05);
+}
+
+.storefront-wrapper .faq-item summary .material-symbols-outlined {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.storefront-wrapper .faq-item[open] summary .material-symbols-outlined {
+  transform: rotate(180deg);
+}
+
+.storefront-wrapper .faq-item[open] > div {
+  animation: accordionOpen 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Product showcase motion */
+.storefront-wrapper #gallery-duo img,
+.storefront-wrapper #gallery-cream img,
+.storefront-wrapper #gallery-black img {
+  transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), filter 0.38s ease;
+  will-change: transform;
+}
+
+.storefront-wrapper #gallery-duo img:hover,
+.storefront-wrapper #gallery-cream img:hover,
+.storefront-wrapper #gallery-black img:hover {
+  transform: translateY(-9px) scale(1.04);
+  filter: drop-shadow(0 26px 32px rgba(26, 25, 24, 0.18));
+}
+
+/* Final dark CTA banner with warm copper ambient glow */
+.storefront-wrapper section.pb-section > div {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px !important;
+  background: linear-gradient(135deg, #161514 0%, #24211E 54%, #3A2517 100%) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.1) inset,
+    0 32px 68px -24px rgba(26, 20, 14, 0.45);
+}
+
+.storefront-wrapper section.pb-section > div::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 480px;
+  height: 480px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(208, 142, 88, 0.32) 0%, rgba(208, 142, 88, 0) 68%);
+  pointer-events: none;
+  animation: orbDrift 9s ease-in-out infinite alternate;
+}
+
+.storefront-wrapper section.pb-section > div > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ----------------------------------------------------------------------------
+   3. Luxury Buttons with Gradients, Rounded Pill Curves & Specular Sheen
+   ---------------------------------------------------------------------------- */
+.storefront-wrapper #add-to-bag-btn,
+.storefront-wrapper #checkout-btn,
+.storefront-wrapper #bag-quick-add {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #1A1918 0%, #2E2925 65%, #3B2D22 100%) !important;
+  color: #FAF8F4 !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 12px 28px -10px rgba(26, 25, 24, 0.42);
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.22s ease;
+}
+
+.storefront-wrapper #footer-claim-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #C78251 0%, #A96438 100%) !important;
+  color: #FFFDF9 !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 14px 30px -10px rgba(176, 111, 67, 0.55);
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.22s ease;
+}
+
+.storefront-wrapper #add-to-bag-btn::after,
+.storefront-wrapper #checkout-btn::after,
+.storefront-wrapper #footer-claim-btn::after,
+.storefront-wrapper #express-buy-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 58%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.storefront-wrapper #add-to-bag-btn:hover::after,
+.storefront-wrapper #checkout-btn:hover::after,
+.storefront-wrapper #footer-claim-btn:hover::after,
+.storefront-wrapper #express-buy-btn:hover::after {
+  left: 145%;
+}
+
+.storefront-wrapper #add-to-bag-btn:hover,
+.storefront-wrapper #checkout-btn:hover,
+.storefront-wrapper #bag-quick-add:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 18px 34px -12px rgba(72, 44, 22, 0.45);
+}
+
+.storefront-wrapper #footer-claim-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.3) inset,
+    0 18px 38px -12px rgba(199, 130, 81, 0.68);
+}
+
+.storefront-wrapper #express-buy-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #BF7A4A 0%, #94562E 100%) !important;
+  color: #FFFDF9 !important;
+  border-color: transparent !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.24) inset,
+    0 12px 28px -10px rgba(176, 111, 67, 0.5);
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.22s ease;
+}
+
+.storefront-wrapper #express-buy-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.3) inset,
+    0 18px 34px -12px rgba(176, 111, 67, 0.65);
+}
+
+.storefront-wrapper #add-to-bag-btn:active,
+.storefront-wrapper #checkout-btn:active,
+.storefront-wrapper #footer-claim-btn:active,
+.storefront-wrapper #express-buy-btn:active,
+.storefront-wrapper #gift-box-toggle:active,
+.storefront-wrapper .review-filter-btn:active,
+.storefront-wrapper .helpful-btn:active,
+.storefront-wrapper #toggle-all-faq:active {
+  transform: scale(0.965);
+}
+
+/* Soft rounded pill secondary controls */
+.storefront-wrapper #gift-box-toggle,
+.storefront-wrapper #toggle-all-faq,
+.storefront-wrapper .review-filter-btn,
+.storefront-wrapper .helpful-btn,
+.storefront-wrapper .temp-mode-btn,
+.storefront-wrapper .routine-tab,
+.storefront-wrapper #close-bag-btn {
+  border-radius: 999px !important;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    box-shadow 0.24s ease;
+}
+
+.storefront-wrapper .helpful-btn {
+  background: rgba(255, 253, 249, 0.72) !important;
+  border-color: rgba(176, 111, 67, 0.22) !important;
+  padding: 0.38rem 0.78rem !important;
+}
+
+.storefront-wrapper .helpful-btn:hover {
+  background: rgba(176, 111, 67, 0.1) !important;
+  border-color: #B06F43 !important;
+  color: #8D552E !important;
+  transform: translateY(-1px);
+}
+
+.storefront-wrapper .review-filter-btn:hover,
+.storefront-wrapper #toggle-all-faq:hover {
+  transform: translateY(-1px);
+  border-color: #B06F43 !important;
+  box-shadow: 0 8px 18px -10px rgba(72, 44, 22, 0.2);
+}
+
+/* Rounded quantity steppers */
+.storefront-wrapper #qty-minus,
+.storefront-wrapper #qty-plus,
+.storefront-wrapper #bag-qty-minus,
+.storefront-wrapper #bag-qty-plus {
+  border-radius: 999px;
+  transition: background-color 0.18s ease, transform 0.16s ease;
+}
+
+.storefront-wrapper #qty-minus:active,
+.storefront-wrapper #qty-plus:active,
+.storefront-wrapper #bag-qty-minus:active,
+.storefront-wrapper #bag-qty-plus:active {
+  transform: scale(0.88);
+}
+
+/* Bag drawer rounded organic look */
+#bag-overlay > aside {
+  background: linear-gradient(180deg, #FCFBF8 0%, #F4EFE7 100%) !important;
+  border-left-color: rgba(176, 111, 67, 0.18) !important;
+  border-top-left-radius: 26px;
+  border-bottom-left-radius: 26px;
+  box-shadow: -20px 0 60px -20px rgba(26, 20, 14, 0.28) !important;
+}
+
+#bag-item-card {
+  border-radius: 20px !important;
+  background: linear-gradient(155deg, rgba(255, 253, 249, 0.92), rgba(242, 234, 222, 0.85)) !important;
+  border-color: rgba(176, 111, 67, 0.18) !important;
+}
+
+/* Button pop micro-interaction */
+.is-popping {
+  animation: btnPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ----------------------------------------------------------------------------
+   4. Panel, Image & Drawer Animations
+   ---------------------------------------------------------------------------- */
+.is-swap-in {
+  animation: fadeZoomIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.storefront-wrapper .spec-panel:not([hidden]),
+.storefront-wrapper .routine-panel:not([hidden]) {
+  animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#bag-overlay:not([hidden]) {
+  animation: backdropFade 0.28s ease both;
+}
+
+#bag-overlay:not([hidden]) > aside {
+  animation: drawerSlideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#checkout-toast:not([hidden]) {
+  border-radius: 16px !important;
+  animation: toastPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes accordionOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes drawerSlideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes toastPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes btnPop {
+  0% { transform: scale(1); }
+  42% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes orbDrift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-34px, 26px, 0) scale(1.14); }
+}
+
+@keyframes orbDriftSlow {
+  from { transform: translate3d(-24px, 0, 0) scale(1); }
+  to { transform: translate3d(36px, 28px, 0) scale(1.1); }
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.45;
+  }
+}
+
+.animate-hero-in {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-hero-in-delay-1 {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+.animate-hero-in-delay-2 {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+.animate-float-slow {
+  animation: floatGentle 5.2s ease-in-out infinite;
+}
+.animate-float-slow-alt {
+  animation: floatGentle 5.2s ease-in-out 1.4s infinite;
+}
+.animate-pulse-dot {
+  animation: pulseDot 2.2s ease-in-out infinite;
+}
+
+/* Smooth Scroll-Reveal Choreography */
+[data-reveal] {
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Staggered inner cards when section enters viewport */
+[data-reveal="pending"] .reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.985);
+}
+
+[data-reveal="visible"] .reveal-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease;
+}
+
+[data-reveal="visible"] .reveal-item:nth-child(2) { transition-delay: 90ms; }
+[data-reveal="visible"] .reveal-item:nth-child(3) { transition-delay: 180ms; }
+[data-reveal="visible"] .reveal-item:nth-child(4) { transition-delay: 270ms; }
+
+@media (max-width: 640px) {
+  .storefront-wrapper .review-card {
+    border-radius: 20px !important;
+    padding: 1.5rem 1.35rem !important;
+  }
+
+  #bag-overlay > aside {
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-in,
+  .animate-hero-in-delay-1,
+  .animate-hero-in-delay-2,
+  .animate-float-slow,
+  .animate-float-slow-alt,
+  .animate-pulse-dot,
+  .storefront-wrapper section.pb-section > div::before,
+  .storefront-wrapper #reviews::before,
+  .is-swap-in,
+  .is-popping {
+    animation: none !important;
+  }
+
+  [data-reveal],
+  [data-reveal="pending"],
+  [data-reveal="pending"] .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
