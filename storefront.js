@@ -328,12 +328,12 @@
           city: String(data.get('city') || '').trim(),
           postalCode: String(data.get('postalCode') || '').trim()
         };
-        const phoneDigits = values.phone.replace(/[\\s().-]/g, '');
-        const phoneValid = /^(?:\\+92|0092|0)?3[0-9]{9}$/.test(phoneDigits) ||
-          /^(?:\\+92|0092|0)?[0-9]{2,3}[0-9]{7,8}$/.test(phoneDigits);
-        const emailValid = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(values.email);
+        const phoneDigits = values.phone.replace(/[\s().-]/g, '');
+        const phoneValid = /^(?:\+92|0092|0)?3[0-9]{9}$/.test(phoneDigits) ||
+          /^(?:\+92|0092|0)?[0-9]{2,3}[0-9]{7,8}$/.test(phoneDigits);
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email);
         const postalValid = /^[0-9]{5}$/.test(values.postalCode);
-        if (values.fullName.length < 3 || !/^[\\p{L}\\p{M} .'-]+$/u.test(values.fullName))
+        if (values.fullName.length < 3 || !/^[\p{L}\p{M} .'-]+$/u.test(values.fullName))
           return { valid:false, message:'Please enter your full name (at least 3 letters; numbers are not allowed).', field:checkoutForm.elements.fullName };
         if (!phoneValid)
           return { valid:false, message:'Please enter a valid Pakistani phone number, e.g. 03XXXXXXXXX or +923XXXXXXXXX.', field:checkoutForm.elements.phone };
