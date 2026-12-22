@@ -124,6 +124,39 @@
         });
       });
 
+      // Product image zoom uses the original full-resolution product assets.
+      const zoomOverlay = document.getElementById('product-zoom-overlay');
+      const zoomImage = document.getElementById('product-zoom-image');
+      const zoomCaption = document.getElementById('product-zoom-caption');
+      const zoomClose = document.getElementById('product-zoom-close');
+      function closeProductZoom() {
+        setVisible(zoomOverlay, false);
+        document.body.style.overflow = checkoutOverlay.hidden ? '' : 'hidden';
+        zoomImage.removeAttribute('src');
+      }
+      document.querySelectorAll('#gallery-duo img, #gallery-cream img, #gallery-black img').forEach(function (img) {
+        img.classList.add('product-zoom-trigger');
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', 'Zoom image: ' + (img.alt || 'Stanley tumbler'));
+        function openZoom() {
+          zoomImage.src = img.currentSrc || img.src;
+          zoomImage.alt = img.alt || 'Stanley tumbler product image';
+          zoomCaption.textContent = img.alt || 'Stanley tumbler';
+          setVisible(zoomOverlay, true);
+          document.body.style.overflow = 'hidden';
+          zoomClose.focus();
+        }
+        img.addEventListener('click', openZoom);
+        img.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openZoom(); }
+        });
+      });
+      zoomClose.addEventListener('click', closeProductZoom);
+      zoomOverlay.addEventListener('click', function (event) {
+        if (event.target === zoomOverlay) closeProductZoom();
+      });
+
       // Pairing selection
       const pairingOptions = document.querySelectorAll('.pairing-option');
       pairingOptions.forEach(function (card) {
@@ -234,7 +267,8 @@
       });
       document.addEventListener('keydown', function (e) {
         if (e.key !== 'Escape') return;
-        if (!orderSuccessOverlay.hidden) closeOrderSuccess();
+        if (zoomOverlay && !zoomOverlay.hidden) closeProductZoom();
+        else if (!orderSuccessOverlay.hidden) closeOrderSuccess();
         else if (!checkoutOverlay.hidden) closeCheckout();
         else if (!bagOverlay.hidden) closeBag();
       });
@@ -284,50 +318,80 @@
         if (e.target === checkoutOverlay) closeCheckout();
       });
 
+      function validateCheckout() {
+        const data = new FormData(checkoutForm);
+        const values = {
+          fullName: String(data.get('fullName') || '').trim(),
+          phone: String(data.get('phone') || '').trim(),
+          email: String(data.get('email') || '').trim(),
+          address: String(data.get('address') || '').trim(),
+          city: String(data.get('city') || '').trim(),
+          postalCode: String(data.get('postalCode') || '').trim()
+        };
+        const phoneDigits = values.phone.replace(/[\\s().-]/g, '');
+        const phoneValid = /^(?:\\+92|0092|0)?3[0-9]{9}$/.test(phoneDigits) ||
+          /^(?:\\+92|0092|0)?[0-9]{2,3}[0-9]{7,8}$/.test(phoneDigits);
+        const emailValid = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(values.email);
+        const postalValid = /^[0-9]{5}$/.test(values.postalCode);
+        if (values.fullName.length < 3 || !/^[\\p{L}\\p{M} .'-]+$/u.test(values.fullName))
+          return { valid:false, message:'Please enter your full name (at least 3 letters; numbers are not allowed).', field:checkoutForm.elements.fullName };
+        if (!phoneValid)
+          return { valid:false, message:'Please enter a valid Pakistani phone number, e.g. 03XXXXXXXXX or +923XXXXXXXXX.', field:checkoutForm.elements.phone };
+        if (!emailValid)
+          return { valid:false, message:'Please enter a valid email address.', field:checkoutForm.elements.email };
+        if (values.address.length < 10)
+          return { valid:false, message:'Please enter a complete street address (at least 10 characters).', field:checkoutForm.elements.address };
+        if (values.city.length < 2)
+          return { valid:false, message:'Please enter a valid city name.', field:checkoutForm.elements.city };
+        if (!postalValid)
+          return { valid:false, message:'Please enter a valid 5-digit Pakistani postal code.', field:checkoutForm.elements.postalCode };
+        return { valid:true, values:values };
+      }
+      checkoutForm.querySelectorAll('input, textarea').forEach(function (field) {
+        field.addEventListener('input', function () { field.removeAttribute('aria-invalid'); clearCheckoutError(); });
+      });
       checkoutForm.addEventListener('submit', function (e) {
         e.preventDefault();
         clearCheckoutError();
-
-        const formData = new FormData(checkoutForm);
-        const submittedName = String(formData.get('fullName') || '').trim();
+        if (!checkoutForm.checkValidity()) {
+          checkoutForm.reportValidity();
+          showCheckoutError('Please complete all required fields before placing your order.');
+          const invalidField = checkoutForm.querySelector(':invalid');
+          if (invalidField) invalidField.focus();
+          return;
+        }
+        const validation = validateCheckout();
+        if (!validation.valid) {
+          showCheckoutError(validation.message);
+          if (validation.field) { validation.field.setAttribute('aria-invalid','true'); validation.field.focus(); }
+          return;
+        }
+        const submittedName = validation.values.fullName;
         const orderReference = 'ST-' + Date.now().toString().slice(-8) + '-' + Math.floor(1000 + Math.random() * 9000);
         const order = {
-          order_reference: orderReference,
-          full_name: submittedName,
-          phone: String(formData.get('phone') || '').trim(),
-          email: String(formData.get('email') || '').trim(),
-          address: String(formData.get('address') || '').trim(),
-          city: String(formData.get('city') || '').trim(),
-          postal_code: String(formData.get('postalCode') || '').trim(),
-          delivery_note: String(formData.get('note') || '').trim() || null,
-          payment_method: 'Cash on Delivery',
-          pairing: selectedPairing,
-          quantity: bagCount,
-          gift_box: giftBox,
-          order_total: bagCount * 55,
-          status: 'new'
+          order_reference:orderReference, full_name:submittedName, phone:validation.values.phone,
+          email:validation.values.email, address:validation.values.address, city:validation.values.city,
+          postal_code:validation.values.postalCode,
+          delivery_note:String(new FormData(checkoutForm).get('note') || '').trim() || null,
+          payment_method:'Cash on Delivery', pairing:selectedPairing, quantity:bagCount,
+          gift_box:giftBox, order_total:bagCount*55, status:'new'
         };
-
         placeOrderBtn.disabled = true;
         placeOrderBtn.textContent = 'Saving Order...';
-
-        saveOrder(order)
-          .then(function () {
-            successName.textContent = submittedName || 'customer';
-            successOrderNumber.textContent = orderReference;
-            setVisible(checkoutOverlay, false);
-            setVisible(orderSuccessOverlay, true);
-            checkoutForm.reset();
-            bagCount = 0;
-            updateBagUI();
-          })
-          .catch(function (error) {
-            showCheckoutError(error.message || 'Order could not be saved. Please try again.');
-          })
-          .finally(function () {
-            placeOrderBtn.disabled = false;
-            placeOrderBtn.textContent = 'Place COD Order';
-          });
+        saveOrder(order).then(function () {
+          successName.textContent = submittedName;
+          successOrderNumber.textContent = orderReference;
+          setVisible(checkoutOverlay,false);
+          setVisible(orderSuccessOverlay,true);
+          checkoutForm.reset();
+          bagCount=0;
+          updateBagUI();
+        }).catch(function (error) {
+          showCheckoutError(error.message || 'Order could not be saved. Please try again.');
+        }).finally(function () {
+          placeOrderBtn.disabled=false;
+          placeOrderBtn.textContent='Place COD Order';
+        });
       });
 
       document.getElementById('order-success-close').addEventListener('click', closeOrderSuccess);
