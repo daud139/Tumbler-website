@@ -270,6 +270,8 @@
       }
       document.querySelectorAll('#gallery-duo img, #gallery-cream img, #gallery-black img').forEach(function (img) {
         img.classList.add('product-zoom-trigger');
+        let touchStartX = 0;
+        let touchStartY = 0;
         img.addEventListener('pointerenter', function (event) {
           if (event.pointerType === 'touch') return;
           activeZoomImage = img;
@@ -278,6 +280,8 @@
         });
         img.addEventListener('pointerdown', function (event) {
           if (event.pointerType !== 'touch') return;
+          touchStartX = event.clientX;
+          touchStartY = event.clientY;
           activeZoomImage = img;
           zoomLens.classList.add('is-visible');
           moveZoomLens(event);
@@ -287,7 +291,14 @@
           moveZoomLens(event);
         });
         img.addEventListener('pointerup', function (event) {
-          if (event.pointerType === 'touch') hideZoomLens();
+          if (event.pointerType !== 'touch') return;
+          const deltaX = event.clientX - touchStartX;
+          const deltaY = event.clientY - touchStartY;
+          const didMove = Math.abs(deltaX) > 12 || Math.abs(deltaY) > 12;
+          hideZoomLens();
+          if (!didMove && !img.classList.contains('product-gallery-main')) {
+            openProductZoom(img);
+          }
         });
         img.addEventListener('pointercancel', hideZoomLens);
         img.addEventListener('pointerleave', hideZoomLens);
