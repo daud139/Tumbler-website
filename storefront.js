@@ -170,7 +170,6 @@
           if (event.pointerType === 'touch') hideZoomLens();
         });
         img.addEventListener('pointercancel', hideZoomLens);
-        img.addEventListener('pointermove', moveZoomLens);
         img.addEventListener('pointerleave', hideZoomLens);
       });
       window.addEventListener('scroll', hideZoomLens, { passive: true });
