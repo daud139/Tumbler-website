@@ -124,6 +124,48 @@
         });
       });
 
+      // Gallery slider: desktop arrows and touch swipe on mobile.
+      let activeGalleryIndex = 0;
+      const galleryFrame = document.getElementById('gallery-duo').parentElement;
+      function showGalleryAt(index) {
+        activeGalleryIndex = (index + galleryViews.length) % galleryViews.length;
+        switchGallery(galleryViews[activeGalleryIndex]);
+      }
+      const galleryArrowStyle = 'position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:42px;height:42px;border:1px solid rgba(20,22,25,.16);border-radius:50%;background:rgba(255,255,255,.92);color:#141619;font-size:25px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.12);';
+      const galleryPrev = document.createElement('button');
+      galleryPrev.type = 'button';
+      galleryPrev.className = 'gallery-slide-arrow gallery-slide-prev';
+      galleryPrev.setAttribute('aria-label', 'Previous product picture');
+      galleryPrev.textContent = '‹';
+      galleryPrev.style.cssText = galleryArrowStyle + 'left:12px;';
+      const galleryNext = document.createElement('button');
+      galleryNext.type = 'button';
+      galleryNext.className = 'gallery-slide-arrow gallery-slide-next';
+      galleryNext.setAttribute('aria-label', 'Next product picture');
+      galleryNext.textContent = '›';
+      galleryNext.style.cssText = galleryArrowStyle + 'right:12px;';
+      galleryFrame.appendChild(galleryPrev);
+      galleryFrame.appendChild(galleryNext);
+      galleryPrev.addEventListener('click', function () { showGalleryAt(activeGalleryIndex - 1); });
+      galleryNext.addEventListener('click', function () { showGalleryAt(activeGalleryIndex + 1); });
+      galleryThumbs.forEach(function (btn, index) {
+        btn.addEventListener('click', function () { activeGalleryIndex = index; });
+      });
+      let galleryTouchStartX = 0;
+      let galleryTouchStartY = 0;
+      galleryFrame.addEventListener('touchstart', function (event) {
+        if (!event.changedTouches || !event.changedTouches.length) return;
+        galleryTouchStartX = event.changedTouches[0].clientX;
+        galleryTouchStartY = event.changedTouches[0].clientY;
+      }, { passive: true });
+      galleryFrame.addEventListener('touchend', function (event) {
+        if (!event.changedTouches || !event.changedTouches.length) return;
+        const dx = event.changedTouches[0].clientX - galleryTouchStartX;
+        const dy = event.changedTouches[0].clientY - galleryTouchStartY;
+        if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+        showGalleryAt(activeGalleryIndex + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
       // Hover magnifier: zooms the exact area under the pointer without opening a modal.
       const zoomLens = document.createElement('div');
       zoomLens.className = 'product-hover-lens';
