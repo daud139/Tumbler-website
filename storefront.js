@@ -160,11 +160,87 @@
       }, { passive: true });
       galleryFrame.addEventListener('touchend', function (event) {
         if (!event.changedTouches || !event.changedTouches.length) return;
+        if (event.target.closest('.product-gallery-main')) return;
         const dx = event.changedTouches[0].clientX - galleryTouchStartX;
         const dy = event.changedTouches[0].clientY - galleryTouchStartY;
         if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
         showGalleryAt(activeGalleryIndex + (dx < 0 ? 1 : -1));
       }, { passive: true });
+
+      const angleGalleryData = {
+        cream: [
+          { src: './assets/product-angles/stanley-cream-front-studio.webp', label: 'Front studio view' },
+          { src: './assets/product-angles/stanley-cream-front-with-box.webp', label: 'Front view with gift box' },
+          { src: './assets/product-angles/stanley-cream-lifestyle-held.webp', label: 'Lifestyle — held at desk' },
+          { src: './assets/product-angles/stanley-cream-lid-closeup.webp', label: 'Top lid close-up' },
+          { src: './assets/product-angles/stanley-cream-three-quarter-lifestyle.webp', label: 'Three-quarter lifestyle view' }
+        ],
+        black: [
+          { src: './assets/product-angles/stanley-black-front-studio.webp', label: 'Front studio view' },
+          { src: './assets/product-angles/stanley-black-three-quarter-studio.webp', label: 'Three-quarter studio view' },
+          { src: './assets/product-angles/stanley-black-lifestyle-held.webp', label: 'Lifestyle — held in hand' },
+          { src: './assets/product-angles/stanley-black-front-lifestyle.webp', label: 'Front lifestyle view' },
+          { src: './assets/product-angles/stanley-black-lid-closeup.webp', label: 'Top lid close-up' }
+        ]
+      };
+
+      const galleryState = { cream: 0, black: 0 };
+      function showAngle(color, index) {
+        const images = angleGalleryData[color];
+        if (!images) return;
+        const nextIndex = (index + images.length) % images.length;
+        const main = document.getElementById(color + '-gallery-main');
+        const caption = document.getElementById(color + '-gallery-caption');
+        const counter = main && main.parentElement.querySelector('.product-gallery-counter');
+        const colorName = color === 'cream' ? 'Cream Ivory' : 'Matte Black & Copper';
+        galleryState[color] = nextIndex;
+        main.src = images[nextIndex].src;
+        main.alt = colorName + ' tumbler — ' + images[nextIndex].label;
+        caption.textContent = colorName + ' — ' + images[nextIndex].label;
+        counter.textContent = (nextIndex + 1) + ' / ' + images.length;
+        document.querySelectorAll('.angle-thumb[data-gallery-color="' + color + '"]').forEach(function (thumb, thumbIndex) {
+          const active = thumbIndex === nextIndex;
+          thumb.classList.toggle('is-active', active);
+          if (active) thumb.setAttribute('aria-current', 'true');
+          else thumb.removeAttribute('aria-current');
+        });
+        replayAnim(main, 'is-swap-in');
+      }
+
+      document.querySelectorAll('.angle-thumb').forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+          showAngle(thumb.getAttribute('data-gallery-color'), Number(thumb.getAttribute('data-angle-index')));
+        });
+      });
+
+      document.querySelectorAll('.product-gallery-main').forEach(function (main) {
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let swiped = false;
+        main.addEventListener('pointerdown', function (event) {
+          if (event.pointerType !== 'touch') return;
+          touchStartX = event.clientX;
+          touchStartY = event.clientY;
+          swiped = false;
+        });
+        main.addEventListener('pointerup', function (event) {
+          if (event.pointerType !== 'touch') return;
+          const deltaX = event.clientX - touchStartX;
+          const deltaY = event.clientY - touchStartY;
+          if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
+            swiped = true;
+            const color = main.getAttribute('data-gallery-color');
+            showAngle(color, galleryState[color] + (deltaX < 0 ? 1 : -1));
+          }
+        });
+        main.addEventListener('click', function () {
+          if (swiped) {
+            swiped = false;
+            return;
+          }
+          openProductZoom(main);
+        });
+      });
 
       // Hover magnifier: zooms the exact area under the pointer without opening a modal.
       const zoomLens = document.createElement('div');
@@ -218,6 +294,28 @@
       });
       window.addEventListener('scroll', hideZoomLens, { passive: true });
       window.addEventListener('blur', hideZoomLens);
+
+      const zoomOverlay = document.getElementById('product-zoom-overlay');
+      const zoomImage = document.getElementById('product-zoom-image');
+      const zoomCaption = document.getElementById('product-zoom-caption');
+      function openProductZoom(img) {
+        zoomImage.src = img.currentSrc || img.src;
+        zoomImage.alt = img.alt;
+        zoomCaption.textContent = img.alt;
+        setVisible(zoomOverlay, true);
+        document.body.style.overflow = 'hidden';
+      }
+      function closeProductZoom() {
+        setVisible(zoomOverlay, false);
+        document.body.style.overflow = '';
+      }
+      document.getElementById('product-zoom-close').addEventListener('click', closeProductZoom);
+      zoomOverlay.addEventListener('click', function (event) {
+        if (event.target === zoomOverlay) closeProductZoom();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !zoomOverlay.hidden) closeProductZoom();
+      });
 
       // Pairing selection
       const pairingOptions = document.querySelectorAll('.pairing-option');

@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>STANLEY — Quencher 40 oz Duo Combo</title>
-  <link rel="icon" type="image/webp" href="./assets/favicon.webp" />
-  <link rel="shortcut icon" type="image/webp" href="./assets/favicon.webp" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="./assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&family=Wix+Madefor+Display:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -154,7 +154,7 @@ globalThis.tailwind.config = {
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
       <link rel="stylesheet" href="./styles.css?v=6" />
-  <link rel="stylesheet" href="./storefront.css?v=6" />
+  <link rel="stylesheet" href="./storefront.css?v=7" />
   <style>
     [hidden] { display: none !important; }
   </style>
@@ -249,16 +249,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </div>
 
-            <!-- Gallery Stage: Single Cream View -->
-            <div id="gallery-cream" class="w-full py-4 flex flex-col items-center justify-center" hidden>
-              <img src="./assets/tumbler-cream.png" alt="Stanley Quencher 40 oz Tumbler in Cream Ivory close-up" class="w-full max-w-[340px] h-[340px] object-contain">
-              <span class="font-label text-label-md text-light-on-surface-variant mt-3" data-design-text-token="label-md">Cream Ivory — Brushed Steel Rim &amp; Comfort Handle</span>
+            <!-- Gallery Stage: Cream Ivory Angles -->
+            <div id="gallery-cream" class="product-color-gallery w-full py-4" hidden>
+              <div class="product-gallery-stage">
+                <img id="cream-gallery-main" src="./assets/product-angles/stanley-cream-front-studio.webp" alt="Cream Ivory Stanley tumbler front studio view" class="product-gallery-main product-zoom-trigger" data-gallery-color="cream" draggable="false">
+                <span class="product-gallery-counter" aria-live="polite">1 / 6</span>
+              </div>
+              <p id="cream-gallery-caption" class="product-gallery-caption">Cream Ivory — Front studio view</p>
+              <div class="product-angle-strip" role="list" aria-label="Cream Ivory product angles">
+                <button type="button" class="angle-thumb is-active" data-gallery-color="cream" data-angle-index="0" aria-label="Show Cream Ivory front view" aria-current="true">
+                  <img src="./assets/product-angles/stanley-cream-front-studio.webp" alt="" draggable="false">
+                </button>
+                <button type="button" class="angle-thumb" data-gallery-color="cream" data-angle-index="1" aria-label="Show Cream Ivory front view with gift box">
+                  <img src="./assets/product-angles/stanley-cream-front-with-box.webp" alt="" draggable="false">
+                </button>
+                <button type="button" class="angle-thumb" data-gallery-color="cream" data-angle-index="2" aria-label="Show Cream Ivory lifestyle view held at desk">
+                  <img src="./assets/product-angles/stanley-cream-lifestyle-held.webp" alt="" draggable="false">
+                </button>
+                <button type="button" class="angle-thumb" data-gallery-color="cream" data-angle-index="3" aria-label="Show Cream Ivory top lid close-up">
+                  <img src="./assets/product-angles/stanley-cream-lid-closeup.webp" alt="" draggable="false">
+                </button>
+                <button type="button" class="angle-thumb" data-gallery-color="cream" data-angle-index="4" aria-label="Show Cream Ivory three-quarter lifestyle view">
+                  <img src="./assets/product-angles/stanley-cream-three-quarter-lifestyle.webp" alt="" draggable="false">
+                </button>
+              </div>
             </div>
 
-            <!-- Gallery Stage: Single Black View -->
-            <div id="gallery-black" class="w-full py-4 flex flex-col items-center justify-center" hidden>
-              <img src="./assets/tumbler-black.png" alt="Stanley Quencher 40 oz Tumbler in Matte Black and Copper close-up" class="w-full max-w-[340px] h-[340px] object-contain">
-              <span class="font-label text-label-md text-light-on-surface-variant mt-3" data-design-text-token="label-md">Matte Black &amp; Copper — Engraved Band Edition</span>
+            <!-- Gallery Stage: Matte Black Angles -->
+            <div id="gallery-black" class="product-color-gallery w-full py-4" hidden>
+              <div class="product-gallery-stage">
+                <img id="black-gallery-main" src="./assets/product-angles/stanley-black-front-studio.webp" alt="Matte Black Stanley tumbler front studio view" class="product-gallery-main product-zoom-trigger" data-gallery-color="black" draggable="false">
+                <span class="product-gallery-counter" aria-live="polite">1 / 6</span>
+              </div>
+              <p id="black-gallery-caption" class="product-gallery-caption">Matte Black &amp; Copper — Front studio view</p>
+              <div class="product-angle-strip" role="list" aria-label="Matte Black product angles">
+                <button type="button" class="angle-thumb is-active" data-gallery-color="black" data-angle-index="0" aria-label="Show Matte Black front view" aria-current="true">
+                  <img src="./assets/product-angles/stanley-black-front-studio.webp" alt="" draggable="false">
+                </button>
+                <button type="button" class="angle-thumb" data-gallery-color="black" data-angle-index="1" aria-label="Show Matte Black three-quarter studio view">
+                  <img src="./assets/product-angles/stanley-black-three-quarter-studio.webp" alt="" draggable="false">
+                </button>
+                <button type="button" class="angle-thumb" data-gallery-color="black" data-angle-index="2" aria-label="Show Matte Black lifestyle view held in hand">
+                  <img src="./assets/product-angles/stanley-black-lifestyle-held.webp" alt="" draggable="false">
+                </button>
+                <button type="button" class="angle-thumb" data-gallery-color="black" data-angle-index="3" aria-label="Show Matte Black front lifestyle view">
+                  <img src="./assets/product-angles/stanley-black-front-lifestyle.webp" alt="" draggable="false">
+                </button>
+                <button type="button" class="angle-thumb" data-gallery-color="black" data-angle-index="4" aria-label="Show Matte Black top lid close-up">
+                  <img src="./assets/product-angles/stanley-black-lid-closeup.webp" alt="" draggable="false">
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1139,6 +1179,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script src="./app.js?v=7" defer></script>
   <script src="./supabase-config.js?v=1" defer></script>
-  <script src="./storefront.js?v=7" defer></script>
+  <script src="./storefront.js?v=8" defer></script>
 </body>
 </html>
