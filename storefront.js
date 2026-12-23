@@ -156,6 +156,20 @@
           zoomLens.classList.add('is-visible');
           moveZoomLens(event);
         });
+        img.addEventListener('pointerdown', function (event) {
+          if (event.pointerType !== 'touch') return;
+          activeZoomImage = img;
+          zoomLens.classList.add('is-visible');
+          moveZoomLens(event);
+        });
+        img.addEventListener('pointermove', function (event) {
+          if (event.pointerType === 'touch' && activeZoomImage !== img) return;
+          moveZoomLens(event);
+        });
+        img.addEventListener('pointerup', function (event) {
+          if (event.pointerType === 'touch') hideZoomLens();
+        });
+        img.addEventListener('pointercancel', hideZoomLens);
         img.addEventListener('pointermove', moveZoomLens);
         img.addEventListener('pointerleave', hideZoomLens);
       });
