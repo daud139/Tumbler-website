@@ -138,9 +138,11 @@
         const y = Math.max(0, Math.min(rect.height, event.clientY - rect.top));
         zoomLens.style.backgroundImage = 'url("' + (activeZoomImage.currentSrc || activeZoomImage.src) + '")';
         zoomLens.style.backgroundSize = (rect.width * zoomFactor) + 'px ' + (rect.height * zoomFactor) + 'px';
-        zoomLens.style.backgroundPosition = (-(x * zoomFactor - 110)) + 'px ' + (-(y * zoomFactor - 110)) + 'px';
-        const lensX = Math.min(window.innerWidth - 236, Math.max(12, event.clientX + 24));
-        const lensY = Math.min(window.innerHeight - 236, Math.max(12, event.clientY + 24));
+        const lensSize = zoomLens.offsetWidth || 220;
+        const lensCenter = lensSize / 2;
+        zoomLens.style.backgroundPosition = (-(x * zoomFactor - lensCenter)) + 'px ' + (-(y * zoomFactor - lensCenter)) + 'px';
+        const lensX = Math.min(window.innerWidth - lensSize - 12, Math.max(12, event.clientX + 18));
+        const lensY = Math.min(window.innerHeight - lensSize - 12, Math.max(12, event.clientY + 18));
         zoomLens.style.left = lensX + 'px';
         zoomLens.style.top = lensY + 'px';
       }
