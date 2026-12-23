@@ -321,6 +321,93 @@ body {
   transform: scale(0.94);
 }
 
+/* Floating WhatsApp chat */
+.whatsapp-float {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: calc(clamp(1rem, 3vw, 2rem) + 64px);
+  z-index: 39;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 56px;
+  padding: 0.72rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #25D366 0%, #18B957 100%);
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow:
+    0 16px 34px -12px rgba(24, 185, 87, 0.62),
+    0 6px 16px -8px rgba(26, 20, 14, 0.34);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    background 0.28s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.whatsapp-float svg {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.whatsapp-float-label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  opacity: 0;
+  transition: max-width 0.32s ease, opacity 0.22s ease, margin 0.32s ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-3px) scale(1.03);
+  background: linear-gradient(135deg, #2EE06F 0%, #18A94F 100%);
+  box-shadow:
+    0 20px 42px -12px rgba(24, 185, 87, 0.72),
+    0 8px 18px -8px rgba(26, 20, 14, 0.38);
+}
+
+.whatsapp-float:hover .whatsapp-float-label,
+.whatsapp-float:focus-visible .whatsapp-float-label {
+  max-width: 96px;
+  margin-right: 0.38rem;
+  opacity: 1;
+}
+
+.whatsapp-float:active {
+  transform: scale(0.94);
+}
+
+.whatsapp-float:focus-visible {
+  outline: 3px solid rgba(37, 211, 102, 0.42);
+  outline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  .whatsapp-float {
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 64px);
+    width: 56px;
+    height: 56px;
+    min-height: 56px;
+    padding: 0.82rem;
+  }
+
+  .whatsapp-float-label {
+    display: none;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.03);
+  }
+}
+
 /* Offset anchor scroll so fixed navbar never overlaps section headings */
 .storefront-wrapper section[id] {
   scroll-margin-top: 68px;
