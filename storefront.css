@@ -931,6 +931,6 @@ footer .footer-link:hover .material-symbols-outlined {
 }
 .product-hover-lens.is-visible { display: block; }
 @media (hover: none), (max-width: 700px) {
-  .product-hover-lens { display: none !important; }
-  .product-zoom-trigger { cursor: default; }
+  .product-zoom-trigger { cursor: default; touch-action: none; }
+  .product-hover-lens { width: 190px; height: 190px; }
 }
